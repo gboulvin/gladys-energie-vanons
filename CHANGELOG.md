@@ -13,5 +13,17 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Energie VanOns integration, created from the Gladys JavaScript template.
+- Electricity price device for the dynamic contract (Netherlands, cloud, via EnergyZero): current, next hour, daily average, lowest and highest price in €/kWh.
+- `price_level_changed` scene trigger, `refresh_prices` scene action and `prices` dashboard widget.
+- Configuration: VAT, cheap and expensive thresholds, refresh interval; descriptions in English, French, German and Spanish.
+- Cover image drawn for the integration.
+
+### Changed
+
+- The SDK is already at its latest version (0.16.1).
+
+### Removed
+
+- Demo devices, weather provider and example scene entries of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-energie-vanons/commits/main
