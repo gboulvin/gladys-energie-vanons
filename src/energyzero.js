@@ -56,14 +56,18 @@ export function parsePrices(body) {
   return prices.sort((a, b) => a.start - b.start);
 }
 
+// Built once: Intl formatters hold native memory the GC does not see, so one
+// per call made the container's memory grow.
+const DAY_FORMAT = new Intl.DateTimeFormat('en-CA', {
+  timeZone: TIME_ZONE,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
 // The calendar day ("2026-12-17") of a timestamp on the Dutch clock.
 function dayOf(ms) {
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone: TIME_ZONE,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(ms);
+  return DAY_FORMAT.format(ms);
 }
 
 /**
