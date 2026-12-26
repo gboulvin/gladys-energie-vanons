@@ -12,14 +12,18 @@ import { TIME_ZONE } from './energyzero.js';
 
 const logger = createLogger({ name: 'scenes' });
 
+// Built once: Intl formatters hold native memory the GC does not see, so one
+// per call made the container's memory grow.
+const HOUR_FORMAT = new Intl.DateTimeFormat('en-GB', {
+  timeZone: TIME_ZONE,
+  hour: '2-digit',
+  minute: '2-digit',
+});
+
 // "14:00" on the Dutch clock, or '' when no hour is known.
 export function formatHour(ms) {
   if (ms === null || ms === undefined) return '';
-  return new Intl.DateTimeFormat('en-GB', {
-    timeZone: TIME_ZONE,
-    hour: '2-digit',
-    minute: '2-digit',
-  }).format(ms);
+  return HOUR_FORMAT.format(ms);
 }
 
 export const SCENE_ACTIONS = {
